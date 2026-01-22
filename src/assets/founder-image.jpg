@@ -1,0 +1,7 @@
+<svg viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg">
+  <!-- Placeholder for founder image - will be replaced with actual image -->
+  <rect width="400" height="500" fill="#f0f0f0"/>
+  <text x="200" y="250" text-anchor="middle" font-size="24" fill="#999">
+    Founder's Photo
+  </text>
+</svg>
