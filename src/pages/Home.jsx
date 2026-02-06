@@ -1,120 +1,220 @@
-import ProductCard from '../components/ProductCard';
+import { useRef } from 'react';
+import { motion, useScroll, useTransform, useInView } from 'framer-motion';
 import './Home.css';
 
+const FadeInSection = ({ children, delay = 0 }) => {
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: "-100px" });
+
+  return (
+    <motion.div
+      ref={ref}
+      initial={{ opacity: 0, y: 50 }}
+      animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
+      transition={{ duration: 0.8, delay, ease: "easeOut" }}
+    >
+      {children}
+    </motion.div>
+  );
+};
+
 export default function Home({ onNavigate, onProductDetails }) {
+  const { scrollY } = useScroll();
+  const y1 = useTransform(scrollY, [0, 500], [0, 200]);
+  const y2 = useTransform(scrollY, [0, 500], [0, -150]);
+
   const handleShopClick = () => {
     onNavigate('products');
   };
 
+  const container = {
+    hidden: { opacity: 0 },
+    show: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.2
+      }
+    }
+  };
+
+  const item = {
+    hidden: { opacity: 0, y: 20 },
+    show: { opacity: 1, y: 0 }
+  };
+
   return (
     <div className="home">
-      {/* Hero Section */}
-      <section className="hero">
-        <div className="hero-content">
-          <h1>Pure Nature, Perfect Clean</h1>
-          <p>Discover the power of natural cleaning solutions that are safe for your family and the planet</p>
-          <button className="btn-primary" onClick={handleShopClick}>
+      {/* Hero Section with Parallax */}
+      <div className="hero-container">
+        <motion.div style={{ y: y1 }} className="hero-bg" />
+        <motion.div style={{ y: y2 }} className="hero-content">
+          <motion.h1
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, ease: "easeOut" }}
+          >
+            Pure Nature,<br />Perfect Clean
+          </motion.h1>
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
+          >
+            Discover the power of natural cleaning solutions that are safe for your family and the planet
+          </motion.p>
+          <motion.button
+            className="btn-primary"
+            onClick={handleShopClick}
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+            transition={{ duration: 0.4, delay: 0.4 }}
+          >
             Shop Now
-          </button>
-        </div>
-      </section>
+          </motion.button>
+        </motion.div>
+      </div>
 
       {/* Benefits Section */}
-      <section className="benefits">
-        <h2>Why Choose Earthly Liquids?</h2>
-        <div className="benefits-grid">
-          <div className="benefit-card">
-            <span className="benefit-icon">🌿</span>
-            <h3>100% Natural</h3>
-            <p>Made with natural ingredients, no harmful chemicals or synthetic additives.</p>
+      <section className="section-padding benefits">
+        <FadeInSection>
+          <div className="section-header">
+            <h2>Why Choose Earthly Liquids?</h2>
+            <p className="section-subtitle">Committed to sustainability without compromising on quality.</p>
           </div>
-          <div className="benefit-card">
-            <span className="benefit-icon">♻️</span>
-            <h3>Eco-Friendly</h3>
-            <p>Biodegradable formulas that are safe for the environment and waterways.</p>
-          </div>
-          <div className="benefit-card">
-            <span className="benefit-icon">👨‍👩‍👧‍👦</span>
-            <h3>Family Safe</h3>
-            <p>Non-toxic and hypoallergenic, safe around children and pets.</p>
-          </div>
-          <div className="benefit-card">
-            <span className="benefit-icon">💪</span>
-            <h3>Powerful Results</h3>
-            <p>Highly effective cleaning power without the chemical smell or residue.</p>
-          </div>
-        </div>
+        </FadeInSection>
+
+        <motion.div
+          className="benefits-grid"
+          variants={container}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, margin: "-100px" }}
+        >
+          {[
+            { icon: "🌿", title: "100% Natural", desc: "Made with natural ingredients, no harmful chemicals." },
+            { icon: "♻️", title: "Eco-Friendly", desc: "Biodegradable formulas safe for the environment." },
+            { icon: "👨‍👩‍👧‍👦", title: "Family Safe", desc: "Non-toxic and hypoallergenic, safe around kids & pets." },
+            { icon: "💪", title: "Powerful Results", desc: "Highly effective cleaning power without residue." }
+          ].map((benefit, index) => (
+            <motion.div key={index} className="benefit-card glass-panel" variants={item}>
+              <span className="benefit-icon">{benefit.icon}</span>
+              <h3>{benefit.title}</h3>
+              <p>{benefit.desc}</p>
+            </motion.div>
+          ))}
+        </motion.div>
       </section>
 
       {/* Featured Products */}
-      <section className="featured-products">
-        <h2>Featured Products</h2>
-        <p className="section-subtitle">Bestsellers loved by thousands of families</p>
-        <div className="products-showcase">
-          <div className="product-item" onClick={() => onProductDetails({
-            id: 1,
-            name: 'All-Purpose Cleaner',
-            category: 'cleaners',
-            price: 12.99,
-            image: '🧹',
-            description: 'Eco-friendly all-purpose cleaner made from natural ingredients. Perfect for kitchen, bathroom, and general surfaces.',
-            features: ['100% Natural', 'Non-toxic', 'Biodegradable', 'Fresh scent'],
-          })}>
-            <div className="showcase-image">🧹</div>
-            <h3>All-Purpose Cleaner</h3>
-            <p>$12.99</p>
+      <section className="section-padding featured-products">
+        <FadeInSection>
+          <div className="section-header">
+            <h2>Featured Products</h2>
+            <p className="section-subtitle">Bestsellers loved by thousands of families</p>
           </div>
-          <div className="product-item" onClick={() => onProductDetails({
-            id: 6,
-            name: 'Laundry Detergent',
-            category: 'laundry',
-            price: 11.99,
-            image: '👕',
-            description: 'Plant-based laundry detergent safe for all fabrics. Powerful cleaning with zero synthetic chemicals.',
-            features: ['Plant-based', 'Hypoallergenic', 'Color safe', 'Fresh scent'],
-          })}>
-            <div className="showcase-image">👕</div>
-            <h3>Laundry Detergent</h3>
-            <p>$11.99</p>
-          </div>
-          <div className="product-item" onClick={() => onProductDetails({
-            id: 3,
-            name: 'Bathroom Scrub',
-            category: 'specialty',
-            price: 14.99,
-            image: '🛁',
-            description: 'Powerful natural bathroom cleaner for tiles, grout, and fixtures. Removes tough stains gently.',
-            features: ['Powerful formula', 'Grout cleaner', 'Plant-based', 'Fresh scent'],
-          })}>
-            <div className="showcase-image">🛁</div>
-            <h3>Bathroom Scrub</h3>
-            <p>$14.99</p>
-          </div>
+        </FadeInSection>
+
+        <motion.div
+          className="products-showcase"
+          variants={container}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, margin: "-100px" }}
+        >
+          {[
+            {
+              id: 1,
+              name: 'All-Purpose Cleaner',
+              category: 'cleaners',
+              price: 12.99,
+              image: '🧹',
+              description: 'Eco-friendly all-purpose cleaner made from natural ingredients.',
+              features: ['100% Natural', 'Non-toxic', 'Biodegradable', 'Fresh scent'],
+            },
+            {
+              id: 6,
+              name: 'Laundry Detergent',
+              category: 'laundry',
+              price: 11.99,
+              image: '👕',
+              description: 'Plant-based laundry detergent safe for all fabrics.',
+              features: ['Plant-based', 'Hypoallergenic', 'Color safe', 'Fresh scent'],
+            },
+            {
+              id: 3,
+              name: 'Bathroom Scrub',
+              category: 'specialty',
+              price: 14.99,
+              image: '🛁',
+              description: 'Powerful natural bathroom cleaner for tiles and grout.',
+              features: ['Powerful formula', 'Grout cleaner', 'Plant-based', 'Fresh scent'],
+            }
+          ].map((product) => (
+            <motion.div
+              key={product.id}
+              className="product-item glass-panel"
+              variants={item}
+              whileHover={{ y: -10 }}
+              onClick={() => onProductDetails(product)}
+            >
+              <div className="showcase-image">{product.image}</div>
+              <h3>{product.name}</h3>
+              <p>${product.price}</p>
+            </motion.div>
+          ))}
+        </motion.div>
+
+        <div style={{ textAlign: 'center', marginTop: '3rem' }}>
+          <motion.button
+            className="btn-primary"
+            onClick={handleShopClick}
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+          >
+            View All Products
+          </motion.button>
         </div>
-        <button className="btn-primary" onClick={handleShopClick}>
-          View All Products
-        </button>
       </section>
 
       {/* Newsletter Section */}
       <section className="newsletter">
-        <div className="newsletter-content">
+        <motion.div
+          className="newsletter-content"
+          initial={{ opacity: 0, scale: 0.95 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.6 }}
+          viewport={{ once: true }}
+        >
           <h2>Join Our Community</h2>
           <p>Get 10% off your first order and exclusive tips for natural living</p>
           <div className="newsletter-form">
             <input type="email" placeholder="Enter your email" />
             <button className="btn-primary">Subscribe</button>
           </div>
-        </div>
+        </motion.div>
       </section>
 
       {/* CTA Section */}
-      <section className="cta">
-        <h2>Ready for a Cleaner Tomorrow?</h2>
-        <p>Join thousands of families making the switch to natural cleaning</p>
-        <button className="btn-primary" onClick={handleShopClick}>
-          Get Started
-        </button>
+      <section className="section-padding cta">
+        <motion.div
+          initial={{ opacity: 0, y: 50 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          viewport={{ once: true }}
+        >
+          <h2>Ready for a Cleaner Tomorrow?</h2>
+          <p>Join thousands of families making the switch to natural cleaning</p>
+          <motion.button
+            className="btn-primary"
+            onClick={handleShopClick}
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+          >
+            Get Started
+          </motion.button>
+        </motion.div>
       </section>
     </div>
   );

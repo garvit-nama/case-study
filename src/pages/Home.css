@@ -1,270 +1,273 @@
+/* Home Page Styles */
 .home {
   width: 100%;
+  overflow: hidden;
 }
 
-/* Hero Section */
-.hero {
-  background: linear-gradient(135deg, #2d5a2d 0%, #1a3a1a 100%);
-  color: white;
-  padding: 6rem 1rem;
+/* Hero Section with Parallax */
+.hero-container {
+  position: relative;
+  height: 90vh;
+  min-height: 600px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background-color: var(--color-background);
+}
+
+.hero-bg {
+  position: absolute;
+  top: -100px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(168, 213, 168, 0.4), transparent 60%),
+    radial-gradient(circle at 10% 10%, rgba(212, 163, 115, 0.15), transparent 40%),
+    radial-gradient(circle at 90% 80%, rgba(44, 74, 59, 0.1), transparent 50%);
+  z-index: 0;
+  background-size: cover;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
   text-align: center;
+  padding: 2rem;
+  max-width: 800px;
 }
 
 .hero-content h1 {
-  font-size: 3.5rem;
-  margin: 0 0 1rem 0;
-  font-weight: 900;
-  letter-spacing: -1px;
+  font-size: 5rem;
+  line-height: 1;
+  background: linear-gradient(135deg, var(--color-primary), #1a3a1a);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 1.5rem;
 }
 
 .hero-content p {
+  font-size: 1.5rem;
+  font-weight: 300;
+  margin-bottom: 2.5rem;
+  color: var(--color-text-main);
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.section-subtitle {
   font-size: 1.25rem;
-  margin: 0 0 2rem 0;
+  color: var(--color-text-light);
   max-width: 600px;
-  margin-left: auto;
-  margin-right: auto;
-  line-height: 1.6;
-}
-
-.btn-primary {
-  background: #a8d5a8;
-  color: #2d5a2d;
-  border: none;
-  padding: 1rem 2.5rem;
-  border-radius: 6px;
-  font-size: 1.1rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-}
-
-.btn-primary:hover {
-  background: white;
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  margin: 0 auto;
 }
 
 /* Benefits Section */
 .benefits {
-  padding: 4rem 1rem;
-  background: #f8f8f8;
-}
-
-.benefits h2 {
-  font-size: 2.5rem;
-  text-align: center;
-  margin-bottom: 3rem;
-  color: #2d5a2d;
+  background: linear-gradient(to bottom, var(--color-background), white);
 }
 
 .benefits-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 2rem;
-  max-width: 1200px;
-  margin: 0 auto;
 }
 
 .benefit-card {
-  background: white;
-  padding: 2rem;
-  border-radius: 12px;
+  padding: 3rem 2rem;
   text-align: center;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-  transition: all 0.3s ease;
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.3s ease;
 }
 
 .benefit-card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  transform: translateY(-5px);
 }
 
 .benefit-icon {
-  font-size: 3rem;
+  font-size: 3.5rem;
+  margin-bottom: 1.5rem;
   display: block;
-  margin-bottom: 1rem;
+  background: #f0f7f0;
+  width: 100px;
+  height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
 }
 
 .benefit-card h3 {
-  font-size: 1.3rem;
-  margin: 0 0 0.75rem 0;
-  color: #2d5a2d;
-}
-
-.benefit-card p {
-  color: #666;
-  line-height: 1.6;
-  margin: 0;
+  font-size: 1.4rem;
+  margin-bottom: 1rem;
 }
 
 /* Featured Products */
 .featured-products {
-  padding: 4rem 1rem;
-  max-width: 1200px;
-  margin: 0 auto;
-}
-
-.featured-products h2 {
-  font-size: 2.5rem;
-  text-align: center;
-  margin-bottom: 0.5rem;
-  color: #2d5a2d;
-}
-
-.section-subtitle {
-  text-align: center;
-  color: #666;
-  font-size: 1.1rem;
-  margin-bottom: 3rem;
+  background: white;
 }
 
 .products-showcase {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2.5rem;
   margin-bottom: 2rem;
 }
 
 .product-item {
-  background: white;
-  border-radius: 12px;
-  padding: 1.5rem;
+  padding: 2.5rem;
+  border-radius: var(--radius-lg);
   text-align: center;
   cursor: pointer;
-  transition: all 0.3s ease;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s ease;
+  background: white;
+  border: 1px solid rgba(0, 0, 0, 0.03);
 }
 
 .product-item:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--shadow-lg);
 }
 
 .showcase-image {
-  font-size: 3.5rem;
-  margin-bottom: 1rem;
-  display: block;
+  font-size: 5rem;
+  margin-bottom: 2rem;
+  transition: transform 0.4s ease;
+}
+
+.product-item:hover .showcase-image {
+  transform: scale(1.1) rotate(5deg);
 }
 
 .product-item h3 {
-  font-size: 1.1rem;
-  margin: 0 0 0.5rem 0;
-  color: #2d5a2d;
+  font-size: 1.4rem;
+  margin-bottom: 0.5rem;
 }
 
 .product-item p {
-  font-size: 1.3rem;
-  color: #a8d5a8;
-  font-weight: 700;
-  margin: 0;
-}
-
-.featured-products > .btn-primary {
-  display: block;
-  margin: 0 auto;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--color-primary-light);
 }
 
 /* Newsletter Section */
 .newsletter {
-  background: linear-gradient(135deg, #2d5a2d 0%, #1a3a1a 100%);
+  background: var(--color-primary);
   color: white;
-  padding: 3rem 1rem;
+  padding: 6rem 1rem;
   text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.newsletter::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle at 10% 90%, rgba(255, 255, 255, 0.05), transparent 30%);
+}
+
+.newsletter-content {
+  position: relative;
+  z-index: 10;
+  max-width: 600px;
+  margin: 0 auto;
 }
 
 .newsletter-content h2 {
-  font-size: 2rem;
-  margin-bottom: 0.5rem;
+  color: white;
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
 }
 
 .newsletter-content p {
-  margin-bottom: 2rem;
-  font-size: 1.1rem;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 1.25rem;
+  margin-bottom: 2.5rem;
 }
 
 .newsletter-form {
   display: flex;
   gap: 1rem;
-  max-width: 400px;
-  margin: 0 auto;
-  flex-wrap: wrap;
-  justify-content: center;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 0.5rem;
+  border-radius: 99px;
+  backdrop-filter: blur(10px);
 }
 
 .newsletter-form input {
   flex: 1;
-  min-width: 200px;
-  padding: 0.75rem 1rem;
+  padding: 1rem 1.5rem;
   border: none;
-  border-radius: 4px;
+  background: transparent;
+  color: white;
   font-size: 1rem;
+  outline: none;
+}
+
+.newsletter-form input::placeholder {
+  color: rgba(255, 255, 255, 0.6);
 }
 
 .newsletter-form button {
-  background: #a8d5a8;
-  color: #2d5a2d;
-  border: none;
-  padding: 0.75rem 1.5rem;
-  border-radius: 4px;
-  cursor: pointer;
+  background: white;
+  color: var(--color-primary);
+  border-radius: 99px;
+  padding: 0.8rem 2rem;
   font-weight: 700;
-  transition: all 0.3s ease;
 }
 
 .newsletter-form button:hover {
-  background: white;
+  background: var(--color-accent);
+  color: white;
+  transform: none;
 }
 
 /* CTA Section */
 .cta {
-  padding: 4rem 1rem;
+  background: var(--color-background);
   text-align: center;
-  background: #f8f8f8;
 }
 
 .cta h2 {
-  font-size: 2.5rem;
-  margin-bottom: 0.5rem;
-  color: #2d5a2d;
+  font-size: 3rem;
+  margin-bottom: 1rem;
 }
 
-.cta p {
-  font-size: 1.1rem;
-  color: #666;
-  margin-bottom: 2rem;
-}
-
+/* Responsive */
 @media (max-width: 768px) {
   .hero-content h1 {
-    font-size: 2rem;
+    font-size: 3rem;
   }
 
-  .hero-content p {
-    font-size: 1rem;
-  }
-
-  .hero {
-    padding: 3rem 1rem;
-  }
-
-  .benefits h2,
-  .featured-products h2,
-  .cta h2 {
-    font-size: 1.75rem;
-  }
-
-  .benefits-grid,
-  .products-showcase {
-    gap: 1rem;
+  .benefit-card,
+  .product-item {
+    padding: 2rem;
   }
 
   .newsletter-form {
     flex-direction: column;
+    padding: 1.5rem;
+    border-radius: var(--radius-md);
   }
 
   .newsletter-form input {
+    text-align: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+  }
+
+  .newsletter-form button {
     width: 100%;
   }
 }
