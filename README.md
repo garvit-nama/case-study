@@ -55,6 +55,15 @@ To provide effective natural cleaning solutions that are safe for families and t
 
 ---
 
+##Screenshots
+<img width="1481" height="755" alt="Screenshot 2026-02-14 143348" src="https://github.com/user-attachments/assets/5ae6551f-49e7-4b0e-9010-c406856aba86" />
+<img width="1738" height="910" alt="Screenshot 2026-02-14 143408" src="https://github.com/user-attachments/assets/4cf38131-e8ec-429d-8640-4dc95c9a52be" />
+<img width="1911" height="926" alt="Screenshot 2026-02-14 143206" src="https://github.com/user-attachments/assets/6183479f-b854-4d7b-8208-8fcf20d37f56" />
+<img width="1918" height="923" alt="Screenshot 2026-02-14 143225" src="https://github.com/user-attachments/assets/943d702c-24ab-4f7e-8437-92ab3709a1aa" />
+
+
+---
+
 ## 📁 Project Structure
 
 ```
